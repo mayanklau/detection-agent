@@ -1,0 +1,29 @@
+model:
+  name: "DetectionSLM-v3"
+  num_layers: 6
+  hidden_size: 512
+  num_attention_heads: 8
+  intermediate_size: 2048
+  vocab_size: 32768
+  max_position_embeddings: 1024
+  num_threat_categories: 14
+  num_severity_levels: 5
+  num_confidence_levels: 4
+  source_embed_dim: 128
+  num_attack_surfaces: 8
+
+training:
+  learning_rate: 3.0e-4
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_steps: 500
+  num_train_epochs: 25
+  per_device_train_batch_size: 64
+  early_stopping_patience: 5
+
+data:
+  total_samples: 550000
+
+deployment:
+  quantization: "int8"
+  target_latency_ms: 30
